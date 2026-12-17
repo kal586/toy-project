@@ -104,3 +104,14 @@ describe("fetchCrowd", () => {
     expect(SEOUL_PLACES).toHaveLength(121);
   });
 });
+
+describe("mock 모드", () => {
+  it("getCrowd는 서울시를 부르지 않고 저장해 둔 121곳 응답을 돌려준다", async () => {
+    const spy = vi.spyOn(globalThis, "fetch");
+    const { getCrowd } = await import("./seoul-crowd");
+    const result = await getCrowd();
+    expect(spy).not.toHaveBeenCalled();
+    expect(result.places).toHaveLength(121);
+    spy.mockRestore();
+  });
+});

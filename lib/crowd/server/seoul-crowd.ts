@@ -8,6 +8,8 @@ import {
 } from "@/lib/crowd/types";
 import { PLACE_COORDINATES } from "@/lib/crowd/data/place-coordinates";
 import { SEOUL_PLACES } from "@/lib/seoul-places";
+import { getApiMode } from "./api-mode";
+import mockCrowd from "./mock/crowd.json";
 import { createTtlCache } from "./ttl-cache";
 
 const BASE_URL = "http://openapi.seoul.go.kr:8088";
@@ -170,4 +172,5 @@ const cache = createTtlCache(
 );
 
 /** 5분 캐시를 거친 혼잡도. 사용자 요청마다 121번 호출하지 않는다. */
-export const getCrowd = cache.get;
+export const getCrowd = (): Promise<CrowdResponse> =>
+  getApiMode() === "mock" ? Promise.resolve(mockCrowd as CrowdResponse) : cache.get();
