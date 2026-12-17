@@ -1,10 +1,12 @@
 import type { ArrivalsResponse, TrainArrival } from "@/lib/crowd/types";
+import { getApiMode } from "./api-mode";
+import { mockArrivals } from "./mock/arrivals";
 import { createKeyedTtlCache } from "./ttl-cache";
 
 const BASE_URL = "http://swopenAPI.seoul.go.kr/api/subway";
 const FETCH_TIMEOUT_MS = 8_000;
 /** 같은 역을 여러 사용자가 연달아 새로 고쳐도 서울시에는 짧게만 묶어서 보낸다. */
-const ARRIVALS_CACHE_TTL_MS = 10_000;
+const ARRIVALS_CACHE_TTL_MS = 30_000;
 const MAX_ROWS = 100;
 
 /** 도착 API의 subwayId를 노선 이름으로 바꾸는 표. */
@@ -38,6 +40,8 @@ export const lineNameFromSubwayId = (subwayId: unknown): string =>
     : undefined) ?? UNKNOWN_LINE_NAME;
 
 export class ArrivalsUnavailableError extends Error {}
+/** 키의 일일 호출 한도(ERROR-337)를 넘었다. 다른 키로 다시 시도할 수 있다. */
+export class ArrivalsQuotaError extends ArrivalsUnavailableError {}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
@@ -53,6 +57,7 @@ export function parseArrivals(json: unknown): TrainArrival[] {
   const status = isRecord(json.errorMessage) ? json.errorMessage : json;
   const code = typeof status.code === "string" ? status.code : undefined;
   if (code === "INFO-200") return [];
+  if (code === "ERROR-337") throw new ArrivalsQuotaError("서울시 지하철 API 일일 호출 한도를 넘었습니다.");
   if (code !== undefined && code !== "INFO-000") {
     throw new ArrivalsUnavailableError(`서울시 지하철 API 오류: ${code}`);
   }
@@ -76,11 +81,11 @@ export function parseArrivals(json: unknown): TrainArrival[] {
   });
 }
 
-export async function fetchArrivals(
+async function fetchArrivalsWithKey(
   station: string,
   apiKey: string,
-  fetchImpl: typeof fetch = fetch,
-  now: () => Date = () => new Date(),
+  fetchImpl: typeof fetch,
+  now: () => Date,
 ): Promise<ArrivalsResponse> {
   let json: unknown;
   try {
@@ -98,13 +103,43 @@ export async function fetchArrivals(
   return { station, arrivals: parseArrivals(json), fetchedAt: now().toISOString() };
 }
 
+/**
+ * 키를 순서대로 쓴다. 한도(ERROR-337)를 넘은 키는 건너뛰고 다음 키로 다시 시도한다.
+ * 모든 키가 한도를 넘었으면 ArrivalsQuotaError.
+ */
+export async function fetchArrivals(
+  station: string,
+  apiKeys: string | readonly string[],
+  fetchImpl: typeof fetch = fetch,
+  now: () => Date = () => new Date(),
+): Promise<ArrivalsResponse> {
+  const keys = typeof apiKeys === "string" ? [apiKeys] : apiKeys;
+  let lastError: unknown = new ArrivalsUnavailableError("사용할 수 있는 지하철 API 키가 없습니다.");
+  for (const key of keys) {
+    try {
+      return await fetchArrivalsWithKey(station, key, fetchImpl, now);
+    } catch (error) {
+      lastError = error;
+      if (!(error instanceof ArrivalsQuotaError)) throw error;
+    }
+  }
+  throw lastError;
+}
+
+/** 설정된 키를 순서대로 모은다: SEOUL_SUBWAY_API_KEY, SEOUL_SUBWAY_API_KEY2. */
+export function subwayApiKeys(env: Record<string, string | undefined> = process.env): string[] {
+  return [env.SEOUL_SUBWAY_API_KEY, env.SEOUL_SUBWAY_API_KEY2].filter((k): k is string => !!k);
+}
+
 const cache = createKeyedTtlCache(
   (station) => {
-    const apiKey = process.env.SEOUL_SUBWAY_API_KEY;
-    if (!apiKey) throw new ArrivalsUnavailableError("SEOUL_SUBWAY_API_KEY가 설정되지 않았습니다.");
-    return fetchArrivals(station, apiKey);
+    const keys = subwayApiKeys();
+    if (keys.length === 0) throw new ArrivalsUnavailableError("SEOUL_SUBWAY_API_KEY가 설정되지 않았습니다.");
+    return fetchArrivals(station, keys);
   },
   { ttlMs: ARRIVALS_CACHE_TTL_MS },
 );
 
-export const getArrivals = cache.get;
+/** 열차 도착. mock 모드에서는 서울시를 부르지 않고 더미를 돌려준다. */
+export const getArrivals = (station: string): Promise<ArrivalsResponse> =>
+  getApiMode() === "mock" ? Promise.resolve(mockArrivals(station)) : cache.get(station);

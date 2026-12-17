@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  ArrivalsQuotaError,
   ArrivalsUnavailableError,
   fetchArrivals,
   lineNameFromSubwayId,
   parseArrivals,
+  subwayApiKeys,
   UNKNOWN_LINE_NAME,
 } from "./subway-arrivals";
 
@@ -95,5 +97,45 @@ describe("fetchArrivals", () => {
     await expect(fetchArrivals("강남", "K", http500 as typeof fetch, now)).rejects.toBeInstanceOf(
       ArrivalsUnavailableError,
     );
+  });
+});
+
+describe("키 폴백과 mock", () => {
+  const quota = { status: 500, code: "ERROR-337", message: "일일 호출건수", total: 0 };
+  const now = () => new Date("2026-12-17T04:20:30.000Z");
+
+  it("첫 키가 한도(ERROR-337)를 넘으면 다음 키로 다시 시도한다", async () => {
+    const fetchMock = vi.fn<typeof fetch>(async (url) =>
+      String(url).includes("/K1/") ? new Response(JSON.stringify(quota)) : new Response(JSON.stringify(success)),
+    );
+    const result = await fetchArrivals("강남", ["K1", "K2"], fetchMock, now);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(result.arrivals).toHaveLength(2);
+  });
+
+  it("모든 키가 한도를 넘으면 ArrivalsQuotaError, 다른 오류는 키를 바꾸지 않는다", async () => {
+    const allQuota = vi.fn<typeof fetch>(async () => new Response(JSON.stringify(quota)));
+    await expect(fetchArrivals("강남", ["K1", "K2"], allQuota, now)).rejects.toBeInstanceOf(ArrivalsQuotaError);
+    expect(allQuota).toHaveBeenCalledTimes(2);
+
+    const other = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ code: "ERROR-300" })));
+    await expect(fetchArrivals("강남", ["K1", "K2"], other, now)).rejects.toBeInstanceOf(ArrivalsUnavailableError);
+    expect(other).toHaveBeenCalledTimes(1);
+  });
+
+  it("subwayApiKeys는 설정된 키만 순서대로 모은다", () => {
+    expect(subwayApiKeys({ SEOUL_SUBWAY_API_KEY: "a", SEOUL_SUBWAY_API_KEY2: "b" })).toEqual(["a", "b"]);
+    expect(subwayApiKeys({ SEOUL_SUBWAY_API_KEY2: "b" })).toEqual(["b"]);
+    expect(subwayApiKeys({})).toEqual([]);
+  });
+
+  it("mock 모드의 getArrivals는 서울시를 부르지 않는다", async () => {
+    const spy = vi.spyOn(globalThis, "fetch");
+    const { getArrivals } = await import("./subway-arrivals");
+    const { STATIONS } = await import("@/lib/crowd/data/stations");
+    const result = await getArrivals(STATIONS[0].name);
+    expect(spy).not.toHaveBeenCalled();
+    expect(result.arrivals.length).toBeGreaterThan(0);
+    spy.mockRestore();
   });
 });
