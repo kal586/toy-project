@@ -1,5 +1,6 @@
 import type { ArrivalsResponse, TrainArrival } from "@/lib/crowd/types";
 import { STATIONS } from "@/lib/crowd/data/stations";
+import captured from "./arrivals.json";
 
 /**
  * 개발·테스트용 열차 도착 더미. 서울시 응답 문구 형식(arvlMsg2)을 흉내 낸다.
@@ -26,3 +27,10 @@ export function mockArrivals(station: string, now: () => Date = () => new Date()
   );
   return { station, arrivals, fetchedAt: now().toISOString() };
 }
+
+/**
+ * 2026-12-17에 실제 API(realtimeStationArrival)로 받아 둔 응답. 강남, 서울, 군자(능동) 세 역만 있다.
+ * 없는 역은 undefined를 돌려주고, 호출한 쪽이 mockArrivals 더미로 대신한다.
+ */
+export const capturedArrivalsResponse = (station: string): unknown =>
+  (captured as Record<string, unknown>)[station];
