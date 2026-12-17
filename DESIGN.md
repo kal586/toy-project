@@ -26,12 +26,23 @@ Radius and spacing: `--radius` is `0.625rem`; spacing follows the Tailwind scale
 
 Source: `components/ui/`. Update this section when it changes.
 
+- `Alert`
+- `Badge`
 - `Button`
 - `Card`
+- `Command`
+- `Dialog`
+- `Empty`
 - `Field`
+- `InputGroup`
 - `Input`
 - `Label`
+- `Popover`
+- `ScrollArea`
 - `Separator`
+- `Sheet`
+- `Skeleton`
+- `Textarea`
 
 ## Rejected patterns
 

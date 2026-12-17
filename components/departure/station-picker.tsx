@@ -13,6 +13,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { stationLabel } from "@/lib/crowd/client/station-label";
 import type { Station } from "@/lib/crowd/types";
 
 type StationPickerProps = {
@@ -40,7 +41,7 @@ export function StationPicker({ stations, value, onSelect, disabled }: StationPi
           />
         }
       >
-        {value ? `${value}역` : "역 이름 검색"}
+        {value ? stationLabel(value) : "역 이름 검색"}
         <CaretUpDownIcon data-icon="inline-end" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-(--anchor-width) min-w-64 gap-0 p-0">
