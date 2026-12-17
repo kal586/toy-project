@@ -20,9 +20,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import sharp from "sharp";
 
-const SPEC_DIR = path.join(import.meta.dir, "..", "docs", "specs", "seoul-crowd-map");
+const SPEC_DIR = path.join(import.meta.dirname, "..", "docs", "specs", "seoul-crowd-map");
 const PROMPTS_FILE = path.join(SPEC_DIR, "image-prompts.md");
 const OUT_DIR = path.join(SPEC_DIR, "images");
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
@@ -126,7 +127,7 @@ async function generate(prompt: string, refs: Blob[], size: number, account: str
       if (attempt >= 4) throw new Error(`${res.status} after ${attempt} attempts: ${detail}`);
       const wait = 5000 * attempt;
       console.warn(`  ${res.status}, retrying in ${wait / 1000}s: ${detail}`);
-      await Bun.sleep(wait);
+      await sleep(wait);
       continue;
     }
     throw new Error(`${res.status}: ${detail}`);
