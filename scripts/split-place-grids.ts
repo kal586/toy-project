@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-const IMAGES_DIR = path.join(import.meta.dir, "..", "docs", "specs", "seoul-crowd-map", "images");
+const IMAGES_DIR = path.join(import.meta.dirname, "..", "docs", "specs", "seoul-crowd-map", "images");
 const GRIDS_DIR = path.join(IMAGES_DIR, "grids");
 const WHITE_THRESHOLD = 24; // channel value below 255 - this counts as drawn content
 const SAMPLES: Record<string, string> = {
