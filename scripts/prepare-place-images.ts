@@ -1,5 +1,6 @@
 /**
- * 대표 이미지(흰 배경 RGB PNG)를 지도 마커용 투명 PNG로 바꿔 public/places/ 에 둔다.
+ * 대표 이미지(흰 배경 RGB PNG)를 지도 마커용 투명 PNG로 바꿔 public/places/ 에 두고,
+ * 있는 이미지 목록 public/places/index.json 도 함께 갱신한다.
  *
  * 처리: 가장자리에서 이어진 흰 배경만 투명하게 걷어내고(그림 안쪽의 흰 부분은 남긴다),
  * 내용 영역으로 잘라 정사각형 여백을 맞춘 뒤 256px로 줄인다.
@@ -11,7 +12,7 @@
  *     원본 한 장을 public/places/POI008.png 로 만든다.
  *   옵션: --src <폴더>  --out <폴더>
  */
-import { mkdir, readdir } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -130,8 +131,30 @@ export async function convertPlaceImage(input: string | Buffer): Promise<Buffer>
 
   return sharp(squared)
     .resize(OUTPUT_SIZE, OUTPUT_SIZE, { kernel: "lanczos3" })
-    .png({ compressionLevel: 9 })
+    // 256색 팔레트로 저장하면 화질 차이 없이 용량이 4분의 1 가까이 줄어든다.
+    .png({ palette: true, quality: 90, effort: 10 })
     .toBuffer();
+}
+
+/** 지금 public/places/ 에 있는 POI 코드를 정렬해 돌려준다. */
+export async function listPlaceCodes(dir: string): Promise<string[]> {
+  return (await readdir(dir))
+    .filter((name) => PLACE_FILE.test(name))
+    .map((name) => name.replace(/\.png$/, ""))
+    .sort();
+}
+
+/**
+ * 어떤 지역의 이미지가 있는지 index.json 에 적는다.
+ * 지도가 없는 이미지를 요청해 404를 만들지 않고 바로 대체 이미지를 쓰게 하는 목록이다.
+ */
+export async function writeImageIndex(dir: string) {
+  const codes = await listPlaceCodes(dir);
+  await writeFile(
+    path.join(dir, "index.json"),
+    `${JSON.stringify({ codes }, null, 2)}\n`,
+  );
+  return codes;
 }
 
 function readFlag(args: string[], name: string): string | undefined {
@@ -151,8 +174,9 @@ async function main() {
       throw new Error("--file 과 --code(POI###)를 함께 지정해야 합니다.");
     }
     const target = path.join(out, `${code}.png`);
-    await sharp(await convertPlaceImage(file)).toFile(target);
+    await writeFile(target, await convertPlaceImage(file));
     console.log(`${file} -> ${target}`);
+    await writeImageIndex(out);
     return;
   }
 
@@ -163,10 +187,11 @@ async function main() {
   }
   for (const name of names) {
     const target = path.join(out, name);
-    await sharp(await convertPlaceImage(path.join(src, name))).toFile(target);
+    await writeFile(target, await convertPlaceImage(path.join(src, name)));
     console.log(`${name} -> ${target}`);
   }
-  console.log(`${names.length}장을 ${out} 에 만들었습니다.`);
+  const codes = await writeImageIndex(out);
+  console.log(`${names.length}장을 ${out} 에 만들었고, index.json 에 ${codes.length}개를 적었습니다.`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

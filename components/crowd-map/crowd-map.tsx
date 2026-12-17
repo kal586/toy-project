@@ -23,6 +23,7 @@ import {
   MissingKeyNotice,
   SdkErrorNotice,
 } from "./map-notices";
+import { PlaceList } from "./place-list";
 import { addPastelWash, PASTEL_WASH_ID } from "./pastel-wash";
 
 export type CrowdMapStatus = "loading" | "ready" | "error";
@@ -319,6 +320,14 @@ export function CrowdMap({
           ref={containerRef}
           className="absolute inset-0"
           aria-label="서울 혼잡도 지도"
+        />
+      ) : null}
+
+      {showMap ? (
+        <PlaceList
+          places={places}
+          selectedCode={selectedCode}
+          onSelectPlace={onSelectPlace}
         />
       ) : null}
 

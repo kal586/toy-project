@@ -1,4 +1,8 @@
 // @vitest-environment node
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
 import sharp from "sharp";
 import { describe, expect, test } from "vitest";
 
@@ -6,6 +10,7 @@ import {
   OUTPUT_SIZE,
   convertPlaceImage,
   findBackgroundMask,
+  writeImageIndex,
 } from "./prepare-place-images";
 
 /** 흰 배경 한가운데에 색 사각형이 있고, 사각형 안에 흰 점이 있는 이미지. */
@@ -61,5 +66,23 @@ describe("convertPlaceImage", () => {
     const alphaAt = (x: number, y: number) => data[(y * OUTPUT_SIZE + x) * 4 + 3];
     expect(alphaAt(2, 2)).toBe(0); // 모서리: 배경
     expect(alphaAt(OUTPUT_SIZE / 2, OUTPUT_SIZE / 2)).toBe(255); // 가운데: 그림
+  });
+});
+
+describe("writeImageIndex", () => {
+  test("POI###.png 파일만 정렬해서 index.json에 적는다", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "places-"));
+    try {
+      for (const name of ["POI060.png", "POI008.png", "fallback.png", "notes.txt"]) {
+        await writeFile(path.join(dir, name), "x");
+      }
+      const codes = await writeImageIndex(dir);
+      expect(codes).toEqual(["POI008", "POI060"]);
+      expect(JSON.parse(await readFile(path.join(dir, "index.json"), "utf8"))).toEqual({
+        codes: ["POI008", "POI060"],
+      });
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });

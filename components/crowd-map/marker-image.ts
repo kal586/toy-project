@@ -1,4 +1,5 @@
 import { getMarkerImageKey, type MarkerModel } from "./marker-model";
+import { loadPlaceImageCodes } from "./place-image-index";
 import { PERSON_PATH, PERSON_PATH_SIZE } from "./person-glyph";
 
 /**
@@ -49,9 +50,17 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   return promise;
 }
 
-/** 대표 이미지를 불러오고, 없으면 대체 이미지를 쓴다. 둘 다 없으면 null. */
+/**
+ * 대표 이미지를 불러오고, 없으면 대체 이미지를 쓴다. 둘 다 없으면 null.
+ * 이미지 목록(index.json)에 없는 지역은 요청하지 않고 바로 대체 이미지를 쓴다.
+ */
 async function loadPlaceImage(model: MarkerModel) {
-  return (await loadImage(model.imageSrc)) ?? (await loadImage(model.fallbackSrc));
+  const available = await loadPlaceImageCodes();
+  if (!available || available.has(model.code)) {
+    const image = await loadImage(model.imageSrc);
+    if (image) return image;
+  }
+  return loadImage(model.fallbackSrc);
 }
 
 function roundedRect(
