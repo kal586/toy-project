@@ -45,8 +45,8 @@ export type CrowdMapProps = {
 /** 처음 범위: 서울 전체. */
 const SEOUL_CENTER = { lat: 37.5665, lng: 126.978 };
 const SEOUL_BOUNDS = {
-  southWest: { lat: 37.42, lng: 126.76 },
-  northEast: { lat: 37.7, lng: 127.19 },
+  southWest: { lat: 37.45, lng: 126.84 },
+  northEast: { lat: 37.68, lng: 127.16 },
 };
 /** 이보다 더 축소하면 서울이 점으로 보여서 막는다. */
 const MAX_LEVEL = 11;

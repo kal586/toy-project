@@ -8,7 +8,7 @@ import type { KakaoMapsApi } from "@/lib/kakao/types";
  * 투명도는 지명과 역 이름이 덧칠 아래에서 읽히는 선에서 정한다(실제 지도에서 조정).
  */
 export const PASTEL_WASH_ID = "PASTEL_WASH";
-export const PASTEL_WASH_COLOR = "rgba(205, 232, 220, 0.34)";
+export const PASTEL_WASH_COLOR = "rgba(196, 228, 214, 0.5)";
 
 const TILE_SIZE = 256;
 
