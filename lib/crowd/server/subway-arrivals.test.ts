@@ -73,8 +73,8 @@ describe("fetchArrivals", () => {
   const now = () => new Date("2026-12-17T04:20:30.000Z");
 
   it("역 이름을 인코딩해 조회하고 fetchedAt을 채운다", async () => {
-    const fetchMock = vi.fn(async (..._args: unknown[]) => new Response(JSON.stringify(success)));
-    const result = await fetchArrivals("강남", "KEY", fetchMock as typeof fetch, now);
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response(JSON.stringify(success)));
+    const result = await fetchArrivals("강남", "KEY", fetchMock, now);
     expect(String(fetchMock.mock.calls[0][0])).toBe(
       `http://swopenAPI.seoul.go.kr/api/subway/KEY/json/realtimeStationArrival/0/100/${encodeURIComponent("강남")}`,
     );
