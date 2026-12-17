@@ -15,7 +15,7 @@ const FETCH_TIMEOUT_MS = 8_000;
 /** 서울시는 약 5분마다 전 지역을 한 번에 갱신한다. */
 export const CROWD_CACHE_TTL_MS = 5 * 60 * 1000;
 /** 서울시 서버에 동시에 거는 요청 수. 121곳을 한꺼번에 쏘지 않는다. */
-const CONCURRENCY = 12;
+const CONCURRENCY = 30;
 
 export class CrowdUnavailableError extends Error {}
 
