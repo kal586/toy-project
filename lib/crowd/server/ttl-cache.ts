@@ -51,7 +51,7 @@ export function createTtlCache<T>(
 /** 키별로 TTL 캐시를 따로 두는 버전. 키 수가 한없이 늘지 않도록 만료된 항목을 정리한다. */
 export function createKeyedTtlCache<T>(
   load: (key: string) => Promise<T>,
-  { ttlMs, now = Date.now, maxEntries = 500 }: Omit<TtlCacheOptions, "staleOnError"> & { maxEntries?: number },
+  { ttlMs, staleOnError = false, now = Date.now, maxEntries = 500 }: TtlCacheOptions & { maxEntries?: number },
 ) {
   const caches = new Map<string, ReturnType<typeof createTtlCache<T>>>();
   const expiries = new Map<string, number>();
@@ -74,7 +74,7 @@ export function createKeyedTtlCache<T>(
     }
     let cache = caches.get(key);
     if (!cache) {
-      cache = createTtlCache(() => load(key), { ttlMs, now });
+      cache = createTtlCache(() => load(key), { ttlMs, staleOnError, now });
       caches.set(key, cache);
     }
     expiries.set(key, now() + ttlMs);

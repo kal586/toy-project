@@ -150,3 +150,23 @@ describe("저장해 둔 실제 응답", () => {
     expect((await getArrivals("서울")).arrivals).toHaveLength(22);
   });
 });
+
+describe("한도 소진 시 호출 중단", () => {
+  it("모든 키가 한도를 넘으면 한동안 서울시를 다시 부르지 않는다", async () => {
+    vi.resetModules();
+    vi.stubEnv("SEOUL_API_MODE", "live");
+    vi.stubEnv("SEOUL_SUBWAY_API_KEY", "K1");
+    vi.stubEnv("SEOUL_SUBWAY_API_KEY2", "K2");
+    const quota = { status: 500, code: "ERROR-337", message: "x", total: 0 };
+    const spy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async () => new Response(JSON.stringify(quota)));
+    const mod = await import("./subway-arrivals");
+    await expect(mod.getArrivals("강남")).rejects.toBeInstanceOf(mod.ArrivalsQuotaError);
+    expect(spy).toHaveBeenCalledTimes(2); // 키 두 개를 한 번씩
+    await expect(mod.getArrivals("서울")).rejects.toBeInstanceOf(mod.ArrivalsQuotaError);
+    expect(spy).toHaveBeenCalledTimes(2); // 두 번째 역은 서울시를 부르지 않았다
+    spy.mockRestore();
+    vi.unstubAllEnvs();
+  });
+});

@@ -51,14 +51,6 @@ export const STATIONS_DATA: Station[] = [
     "lng": 127.016789
   },
   {
-    "name": "가정(루원시티)",
-    "lines": [
-      "인천2호선"
-    ],
-    "lat": 37.524649,
-    "lng": 126.675539
-  },
-  {
     "name": "가좌",
     "lines": [
       "경의중앙선"
@@ -222,14 +214,6 @@ export const STATIONS_DATA: Station[] = [
     "lng": 127.070101
   },
   {
-    "name": "검단오류(검단산업단지)",
-    "lines": [
-      "인천2호선"
-    ],
-    "lat": 37.594877,
-    "lng": 126.627178
-  },
-  {
     "name": "검암",
     "lines": [
       "인천2호선",
@@ -349,7 +333,7 @@ export const STATIONS_DATA: Station[] = [
     "lng": 126.951793
   },
   {
-    "name": "공릉(서울과학기술대)",
+    "name": "공릉(서울산업대입구)",
     "lines": [
       "7호선"
     ],
@@ -781,14 +765,6 @@ export const STATIONS_DATA: Station[] = [
     ],
     "lat": 37.463873,
     "lng": 126.989134
-  },
-  {
-    "name": "남한산성입구(성남법원.검찰청)",
-    "lines": [
-      "8호선"
-    ],
-    "lat": 37.451535,
-    "lng": 127.159816
   },
   {
     "name": "내방",
@@ -1915,14 +1891,6 @@ export const STATIONS_DATA: Station[] = [
     "lng": 126.85685
   },
   {
-    "name": "사우(김포시청)",
-    "lines": [
-      "김포골드라인"
-    ],
-    "lat": 37.620249,
-    "lng": 126.719731
-  },
-  {
     "name": "사평",
     "lines": [
       "9호선"
@@ -2590,14 +2558,6 @@ export const STATIONS_DATA: Station[] = [
     "lng": 126.638297
   },
   {
-    "name": "시민공원(문화창작지대)",
-    "lines": [
-      "인천2호선"
-    ],
-    "lat": 37.458335,
-    "lng": 126.681192
-  },
-  {
     "name": "시청",
     "lines": [
       "1호선",
@@ -2905,28 +2865,12 @@ export const STATIONS_DATA: Station[] = [
     "lng": 127.1214
   },
   {
-    "name": "아라(북부법원·검찰청)",
-    "lines": [
-      "인천1호선"
-    ],
-    "lat": 37.592259,
-    "lng": 126.713301
-  },
-  {
     "name": "아산",
     "lines": [
       "1호선"
     ],
     "lat": 36.792053,
     "lng": 127.104361
-  },
-  {
-    "name": "아시아드경기장(공촌사거리)",
-    "lines": [
-      "인천2호선"
-    ],
-    "lat": 37.5517,
-    "lng": 126.677122
   },
   {
     "name": "아신",
@@ -3460,14 +3404,6 @@ export const STATIONS_DATA: Station[] = [
     ],
     "lat": 37.492904,
     "lng": 126.49379
-  },
-  {
-    "name": "운연(서창)",
-    "lines": [
-      "인천2호선"
-    ],
-    "lat": 37.440127,
-    "lng": 126.75997
   },
   {
     "name": "운정",
@@ -4009,14 +3945,6 @@ export const STATIONS_DATA: Station[] = [
     ],
     "lat": 37.648025,
     "lng": 126.913944
-  },
-  {
-    "name": "지평",
-    "lines": [
-      "경의중앙선"
-    ],
-    "lat": 37.476393,
-    "lng": 127.629874
   },
   {
     "name": "지행",

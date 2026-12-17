@@ -8,6 +8,8 @@ const FETCH_TIMEOUT_MS = 8_000;
 /** 같은 역을 여러 사용자가 연달아 새로 고쳐도 서울시에는 짧게만 묶어서 보낸다. */
 const ARRIVALS_CACHE_TTL_MS = 30_000;
 const MAX_ROWS = 100;
+/** 모든 키가 한도를 넘으면 이 시간 동안 서울시를 부르지 않는다(헛호출로 한도 갱신을 늦추지 않기 위해). */
+export const QUOTA_BACKOFF_MS = 10 * 60 * 1000;
 
 /** 도착 API의 subwayId를 노선 이름으로 바꾸는 표. */
 export const SUBWAY_LINE_NAMES: Record<string, string> = {
@@ -131,13 +133,23 @@ export function subwayApiKeys(env: Record<string, string | undefined> = process.
   return [env.SEOUL_SUBWAY_API_KEY, env.SEOUL_SUBWAY_API_KEY2].filter((k): k is string => !!k);
 }
 
+let quotaBlockedUntil = 0;
+
 const cache = createKeyedTtlCache(
-  (station) => {
+  async (station) => {
     const keys = subwayApiKeys();
     if (keys.length === 0) throw new ArrivalsUnavailableError("SEOUL_SUBWAY_API_KEY가 설정되지 않았습니다.");
-    return fetchArrivals(station, keys);
+    if (Date.now() < quotaBlockedUntil) {
+      throw new ArrivalsQuotaError("서울시 지하철 API 일일 호출 한도를 넘어 잠시 호출하지 않습니다.");
+    }
+    try {
+      return await fetchArrivals(station, keys);
+    } catch (error) {
+      if (error instanceof ArrivalsQuotaError) quotaBlockedUntil = Date.now() + QUOTA_BACKOFF_MS;
+      throw error;
+    }
   },
-  { ttlMs: ARRIVALS_CACHE_TTL_MS },
+  { ttlMs: ARRIVALS_CACHE_TTL_MS, staleOnError: true },
 );
 
 /** 열차 도착. mock 모드에서는 서울시를 부르지 않고 더미를 돌려준다. */
