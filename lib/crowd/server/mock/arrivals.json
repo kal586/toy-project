@@ -1,0 +1,371 @@
+{
+ "강남": {
+  "errorMessage": {
+   "status": 200,
+   "code": "INFO-000",
+   "message": "정상 처리되었습니다.",
+   "link": "",
+   "developerMessage": "",
+   "total": 7
+  },
+  "realtimeArrivalList": [
+   {
+    "subwayId": "1077",
+    "statnNm": "강남",
+    "updnLine": "상행",
+    "trainLineNm": "신사행 - 신논현방면",
+    "arvlMsg2": "강남 도착",
+    "arvlMsg3": "강남",
+    "recptnDt": "2026-12-17 14:33:33"
+   },
+   {
+    "subwayId": "1002",
+    "statnNm": "강남",
+    "updnLine": "외선",
+    "trainLineNm": "성수행 - 역삼방면",
+    "arvlMsg2": "전역 출발",
+    "arvlMsg3": "교대",
+    "recptnDt": "2026-12-17 14:28:23"
+   },
+   {
+    "subwayId": "1077",
+    "statnNm": "강남",
+    "updnLine": "상행",
+    "trainLineNm": "신사행 - 신논현방면",
+    "arvlMsg2": "[3]번째 전역 (청계산입구)",
+    "arvlMsg3": "청계산입구",
+    "recptnDt": "2026-12-17 14:33:33"
+   },
+   {
+    "subwayId": "1002",
+    "statnNm": "강남",
+    "updnLine": "외선",
+    "trainLineNm": "성수행 - 역삼방면",
+    "arvlMsg2": "6분 50초 후",
+    "arvlMsg3": "사당",
+    "recptnDt": "2026-12-17 14:28:23"
+   },
+   {
+    "subwayId": "1077",
+    "statnNm": "강남",
+    "updnLine": "하행",
+    "trainLineNm": "광교행 - 양재방면",
+    "arvlMsg2": "강남 도착",
+    "arvlMsg3": "강남",
+    "recptnDt": "2026-12-17 14:32:56"
+   },
+   {
+    "subwayId": "1002",
+    "statnNm": "강남",
+    "updnLine": "내선",
+    "trainLineNm": "성수행 - 교대방면",
+    "arvlMsg2": "2분 30초 후",
+    "arvlMsg3": "선릉",
+    "recptnDt": "2026-12-17 14:28:23"
+   },
+   {
+    "subwayId": "1002",
+    "statnNm": "강남",
+    "updnLine": "내선",
+    "trainLineNm": "성수행 - 교대방면",
+    "arvlMsg2": "8분 30초 후",
+    "arvlMsg3": "잠실",
+    "recptnDt": "2026-12-17 14:28:23"
+   }
+  ]
+ },
+ "서울": {
+  "errorMessage": {
+   "status": 200,
+   "code": "INFO-000",
+   "message": "정상 처리되었습니다.",
+   "link": "",
+   "developerMessage": "",
+   "total": 22
+  },
+  "realtimeArrivalList": [
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "동두천행 - 시청방면",
+    "arvlMsg2": "서울 도착",
+    "arvlMsg3": "서울",
+    "recptnDt": "2026-12-17 14:25:25"
+   },
+   {
+    "subwayId": "1065",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "인천공항2터미널행 - 공덕방면",
+    "arvlMsg2": "서울 도착",
+    "arvlMsg3": "서울",
+    "recptnDt": "2026-12-17 14:21:03"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "광운대행 - 시청방면",
+    "arvlMsg2": "전역 도착",
+    "arvlMsg3": "남영",
+    "recptnDt": "2026-12-17 14:27:14"
+   },
+   {
+    "subwayId": "1004",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "진접행 - 회현방면",
+    "arvlMsg2": "4분 후 (삼각지)",
+    "arvlMsg3": "삼각지",
+    "recptnDt": "2026-12-17 14:28:20"
+   },
+   {
+    "subwayId": "1063",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "문산행 - 신촌(경의중앙선)방면",
+    "arvlMsg2": "[3]번째 전역 (공덕)",
+    "arvlMsg3": "공덕",
+    "recptnDt": "2026-12-17 14:28:11"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "청량리행 - 시청방면",
+    "arvlMsg2": "[22]번째 전역 (수원)",
+    "arvlMsg3": "수원",
+    "recptnDt": "2026-12-17 14:27:29"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "광운대행 - 시청방면",
+    "arvlMsg2": "[2]번째 전역 (용산)",
+    "arvlMsg3": "용산",
+    "recptnDt": "2026-12-17 14:27:14"
+   },
+   {
+    "subwayId": "1004",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "불암산행 - 회현방면",
+    "arvlMsg2": "11분 30초 후 (동작)",
+    "arvlMsg3": "동작",
+    "recptnDt": "2026-12-17 14:28:20"
+   },
+   {
+    "subwayId": "1063",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "문산행 - 신촌(경의중앙선)방면",
+    "arvlMsg2": "[9]번째 전역 (옥수)",
+    "arvlMsg3": "옥수",
+    "recptnDt": "2026-12-17 14:28:11"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "상행",
+    "trainLineNm": "청량리행 - 시청방면",
+    "arvlMsg2": "[36]번째 전역 (천안)",
+    "arvlMsg3": "천안",
+    "recptnDt": "2026-12-17 14:27:29"
+   },
+   {
+    "subwayId": "1065",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "서울행 - 서울방면",
+    "arvlMsg2": "전역 출발",
+    "arvlMsg3": "공덕",
+    "recptnDt": "2026-12-17 14:27:01"
+   },
+   {
+    "subwayId": "1065",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "서울행 - 서울방면 (급행)",
+    "arvlMsg2": "전역 출발",
+    "arvlMsg3": "공덕",
+    "recptnDt": "2026-12-17 14:13:20"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "인천행 - 남영방면",
+    "arvlMsg2": "전역 도착",
+    "arvlMsg3": "시청",
+    "recptnDt": "2026-12-17 14:28:27"
+   },
+   {
+    "subwayId": "1004",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "사당행 - 숙대입구방면",
+    "arvlMsg2": "3분 30초 후 (명동)",
+    "arvlMsg3": "명동",
+    "recptnDt": "2026-12-17 14:28:20"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "천안행 - 남영방면 (급행)",
+    "arvlMsg2": "[6]번째 전역 (동묘앞)",
+    "arvlMsg3": "동묘앞",
+    "recptnDt": "2026-12-17 14:27:54"
+   },
+   {
+    "subwayId": "1063",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "용문행 - 서울방면",
+    "arvlMsg2": "[10]번째 전역 (곡산)",
+    "arvlMsg3": "곡산",
+    "recptnDt": "2026-12-17 14:20:47"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "서동탄행 - 남영방면",
+    "arvlMsg2": "서울 도착",
+    "arvlMsg3": "시청",
+    "recptnDt": "2026-12-17 14:28:20"
+   },
+   {
+    "subwayId": "1065",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "서울행 - 서울방면",
+    "arvlMsg2": "전역 출발",
+    "arvlMsg3": "공덕",
+    "recptnDt": "2026-12-17 14:27:01"
+   },
+   {
+    "subwayId": "1004",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "사당행 - 숙대입구방면",
+    "arvlMsg2": "5분 후 (충무로)",
+    "arvlMsg3": "충무로",
+    "recptnDt": "2026-12-17 14:28:20"
+   },
+   {
+    "subwayId": "1001",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "인천행 - 남영방면",
+    "arvlMsg2": "[4]번째 전역 (종로5가)",
+    "arvlMsg3": "종로5가",
+    "recptnDt": "2026-12-17 14:28:27"
+   },
+   {
+    "subwayId": "1065",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "서울행 - 서울방면 (급행)",
+    "arvlMsg2": "[7]번째 전역 (검암)",
+    "arvlMsg3": "검암",
+    "recptnDt": "2026-12-17 14:13:20"
+   },
+   {
+    "subwayId": "1063",
+    "statnNm": "서울",
+    "updnLine": "하행",
+    "trainLineNm": "덕소행 - 서울방면",
+    "arvlMsg2": "[13]번째 전역 (일산)",
+    "arvlMsg3": "일산",
+    "recptnDt": "2026-12-17 14:20:47"
+   }
+  ]
+ },
+ "군자(능동)": {
+  "errorMessage": {
+   "status": 200,
+   "code": "INFO-000",
+   "message": "정상 처리되었습니다.",
+   "link": "",
+   "developerMessage": "",
+   "total": 8
+  },
+  "realtimeArrivalList": [
+   {
+    "subwayId": "1005",
+    "statnNm": "군자(능동)",
+    "updnLine": "상행",
+    "trainLineNm": "방화행 - 장한평방면",
+    "arvlMsg2": "전역 도착",
+    "arvlMsg3": "아차산(어린이대공원후문)",
+    "recptnDt": "2026-12-17 14:28:11"
+   },
+   {
+    "subwayId": "1007",
+    "statnNm": "군자(능동)",
+    "updnLine": "상행",
+    "trainLineNm": "장암행 - 중곡방면",
+    "arvlMsg2": "전역 도착",
+    "arvlMsg3": "어린이대공원(세종대)",
+    "recptnDt": "2026-12-17 14:28:31"
+   },
+   {
+    "subwayId": "1007",
+    "statnNm": "군자(능동)",
+    "updnLine": "상행",
+    "trainLineNm": "도봉산행 - 중곡방면",
+    "arvlMsg2": "5분 후 (뚝섬유원지)",
+    "arvlMsg3": "뚝섬유원지",
+    "recptnDt": "2026-12-17 14:28:31"
+   },
+   {
+    "subwayId": "1005",
+    "statnNm": "군자(능동)",
+    "updnLine": "상행",
+    "trainLineNm": "방화행 - 장한평방면",
+    "arvlMsg2": "7분 후 (천호(풍납토성))",
+    "arvlMsg3": "천호(풍납토성)",
+    "recptnDt": "2026-12-17 14:28:11"
+   },
+   {
+    "subwayId": "1007",
+    "statnNm": "군자(능동)",
+    "updnLine": "하행",
+    "trainLineNm": "온수행 - 어린이대공원(세종대)방면",
+    "arvlMsg2": "3분 후 (용마산)",
+    "arvlMsg3": "용마산",
+    "recptnDt": "2026-12-17 14:28:21"
+   },
+   {
+    "subwayId": "1005",
+    "statnNm": "군자(능동)",
+    "updnLine": "하행",
+    "trainLineNm": "하남검단산행 - 아차산(어린이대공원후문)방면",
+    "arvlMsg2": "3분 후 (답십리)",
+    "arvlMsg3": "답십리",
+    "recptnDt": "2026-12-17 14:28:21"
+   },
+   {
+    "subwayId": "1005",
+    "statnNm": "군자(능동)",
+    "updnLine": "하행",
+    "trainLineNm": "마천행 - 아차산(어린이대공원후문)방면",
+    "arvlMsg2": "10분 후 (행당)",
+    "arvlMsg3": "행당",
+    "recptnDt": "2026-12-17 14:28:21"
+   },
+   {
+    "subwayId": "1007",
+    "statnNm": "군자(능동)",
+    "updnLine": "하행",
+    "trainLineNm": "석남행 - 어린이대공원(세종대)방면",
+    "arvlMsg2": "9분 후 (상봉)",
+    "arvlMsg3": "상봉",
+    "recptnDt": "2026-12-17 14:28:21"
+   }
+  ]
+ }
+}

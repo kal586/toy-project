@@ -1,6 +1,6 @@
 import type { ArrivalsResponse, TrainArrival } from "@/lib/crowd/types";
 import { getApiMode } from "./api-mode";
-import { mockArrivals } from "./mock/arrivals";
+import { capturedArrivalsResponse, mockArrivals } from "./mock/arrivals";
 import { createKeyedTtlCache } from "./ttl-cache";
 
 const BASE_URL = "http://swopenAPI.seoul.go.kr/api/subway";
@@ -141,5 +141,12 @@ const cache = createKeyedTtlCache(
 );
 
 /** 열차 도착. mock 모드에서는 서울시를 부르지 않고 더미를 돌려준다. */
-export const getArrivals = (station: string): Promise<ArrivalsResponse> =>
-  getApiMode() === "mock" ? Promise.resolve(mockArrivals(station)) : cache.get(station);
+export function getArrivals(station: string): Promise<ArrivalsResponse> {
+  if (getApiMode() === "live") return cache.get(station);
+  const captured = capturedArrivalsResponse(station);
+  return Promise.resolve(
+    captured
+      ? { station, arrivals: parseArrivals(captured), fetchedAt: new Date().toISOString() }
+      : mockArrivals(station),
+  );
+}

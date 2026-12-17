@@ -139,3 +139,14 @@ describe("키 폴백과 mock", () => {
     spy.mockRestore();
   });
 });
+
+describe("저장해 둔 실제 응답", () => {
+  it("강남·서울·군자(능동)은 실제 응답을 파싱한 결과를 돌려준다", async () => {
+    const { getArrivals } = await import("./subway-arrivals");
+    const gangnam = await getArrivals("강남");
+    expect(gangnam.arrivals).toHaveLength(7);
+    expect(new Set(gangnam.arrivals.map((a) => a.line))).toEqual(new Set(["2호선", "신분당선"]));
+    expect(gangnam.arrivals.every((a) => a.direction && a.message && a.receivedAt)).toBe(true);
+    expect((await getArrivals("서울")).arrivals).toHaveLength(22);
+  });
+});
