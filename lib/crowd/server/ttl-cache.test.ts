@@ -58,4 +58,19 @@ describe("createKeyedTtlCache", () => {
     expect(await cache.get("b")).toBe("B");
     expect(load).toHaveBeenCalledTimes(2);
   });
+
+  it("staleOnError면 실패했을 때 키별 이전 값을 돌려준다", async () => {
+    let clock = 0;
+    let fail = false;
+    const load = vi.fn(async (key: string) => {
+      if (fail) throw new Error("boom");
+      return key;
+    });
+    const cache = createKeyedTtlCache(load, { ttlMs: 10, staleOnError: true, now: () => clock });
+    expect(await cache.get("a")).toBe("a");
+    clock = 20;
+    fail = true;
+    expect(await cache.get("a")).toBe("a");
+    await expect(cache.get("b")).rejects.toThrow("boom");
+  });
 });
