@@ -4,7 +4,7 @@
 
 ## 만드는 법
 
-무료로 한꺼번에 만드는 절차는 [image-generation.md](image-generation.md)에 있다. 스크립트가 아래 규칙대로 프롬프트를 조립한다. 손으로 한 장씩 만들 때는 다음과 같이 한다.
+118곳을 한꺼번에 만드는 절차는 [chatgpt-prompts.md](chatgpt-prompts.md)(ChatGPT 메시지 4번, 기본 방법)와 [image-generation.md](image-generation.md)(Cloudflare 무료 API, 대안)에 있다. 한 지역만 따로 만들거나 다시 만들 때는 다음과 같이 한다.
 
 한 장마다 아래 세 부분을 이 순서로 이어 붙인다. 스타일과 공통 조건은 글자 하나도 바꾸지 않는다.
 
