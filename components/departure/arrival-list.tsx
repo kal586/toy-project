@@ -10,6 +10,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
+import { stationLabel } from "@/lib/crowd/client/station-label";
 import { groupArrivals } from "@/lib/crowd/client/group-arrivals";
 import type { UseArrivalsResult } from "@/lib/crowd/client/use-arrivals";
 
@@ -77,7 +78,7 @@ export function ArrivalList({ stationName, status, data, onRefresh }: ArrivalLis
             <TrainIcon />
           </EmptyMedia>
           <EmptyTitle>들어오는 열차가 없습니다</EmptyTitle>
-          <EmptyDescription>{stationName}역에 곧 도착하는 열차가 없어요.</EmptyDescription>
+          <EmptyDescription>{stationLabel(stationName)}에 곧 도착하는 열차가 없어요.</EmptyDescription>
         </EmptyHeader>
         <Button size="sm" variant="outline" onClick={onRefresh}>
           <ArrowClockwiseIcon data-icon="inline-start" />
